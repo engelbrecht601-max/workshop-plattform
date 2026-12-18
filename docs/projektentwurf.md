@@ -1,6 +1,6 @@
 # Workshop-Plattform: Projektentwurf
 
-Stand: 18.12.2026 · Entwurf v0.5 · Arbeitstitel
+Stand: 18.12.2026 · Entwurf v0.6 · Arbeitstitel
 
 Ein System für den ganzen Workshop, von der Entscheidung bis zur Abrechnung. Talent Acquisition plant darin, Referenten legen ihren Workshop an, Studierende arbeiten am Stichtag in einer fertigen Umgebung im Browser. KI unterstützt auf jeder Stufe. Dass wir externe Workshops in einer eigenen Arbeitsumgebung ausrichten können, ist mit drei durchgeführten IT-Bootcamps belegt.
 
@@ -121,7 +121,7 @@ Jeder Workshop legt in einem Profil fest, welche Werkzeuge die Studierenden sehe
 
 | Nr. | Entscheidung | Optionen | Empfehlung | Wer |
 |---|---|---|---|---|
-| D1 | Hosting | AWS · Hetzner · Konzern-Infrastruktur | AWS, wenn freigegeben, weil Leistung nur am Workshop-Tag hochgefahren wird. Sonst Hetzner. | CISO, Procurement |
+| D1 | Hosting | AWS · Hetzner · Konzern-Infrastruktur | Start bei Hetzner, weil dort dreimal erprobt und am günstigsten. So bauen, dass ein Umzug möglich bleibt. Siehe Hosting-Vergleich. | CISO, Procurement |
 | D2 | Firmen-KI anbinden | Ja, als Standard für sensible Daten · Nein, nur lokal | Anbinden, wenn eine Schnittstelle existiert | CISO, KI-Verantwortliche |
 | D3 | Erster Workshop auf der Plattform | Nächstes IT-Bootcamp · ein konzeptioneller Workshop | Ein Workshop mit Termin in vier bis fünf Monaten, damit die Planung von Anfang an mitläuft | Talent Acquisition |
 | D4 | Übernahme aus Planner und Excel | Nur neue Workshops · laufende Workshops übertragen | Nur neue Workshops, laufende enden im alten System | Talent Acquisition |
@@ -189,7 +189,34 @@ Schätzung zur Orientierung, vor einer Bestellung zu messen.
 - Workshop-Tag: 40 Umgebungen mit je 1 bis 2 Rechenkernen und 2 bis 4 GB Arbeitsspeicher, also rund 48 bis 64 Kerne und 128 bis 192 GB
 - Wochenbetrieb für Planung und Referenten: ein kleiner Server genügt
 - Lokale Modelle als Rückfallebene: eine Grafikkarte mit 24 bis 48 GB Speicher
-- Folge: Bei AWS kostet nur der Workshop-Tag viel, bei Hetzner steht die Leistung dauerhaft bereit
+- Folge: Die große Maschine wird nur für die Workshop-Tage gebraucht. AWS und Hetzner Cloud rechnen beide stundenweise ab.
+
+## Hosting-Vergleich
+
+Bei den Kosten liegt Hetzner im Beispiel bei rund der Hälfte von AWS. Für AWS sprechen Zertifikate, ein möglicher Rahmenvertrag und Grafikkarten auf Stundenbasis; für die Konzern-Infrastruktur der Datenschutz. Die Entscheidung liegt bei CISO und Procurement.
+
+| Kriterium | Hetzner Cloud | AWS (Frankfurt) | Konzern-Infrastruktur |
+|---|---|---|---|
+| Erfahrung | Drei Workshops dort gelaufen, Aufbau vorhanden | Keine, Aufbau neu | Keine, Aufbau neu |
+| Standort und Anbieter | Deutschland, deutscher Anbieter | Deutschland, US-Anbieter | Intern |
+| Abrechnung | Stundenweise, Server nach dem Workshop löschen | Stundenweise | Unbekannt, vermutlich interne Verrechnung |
+| Dauerbetrieb, 4 Kerne und 16 GB | 86 € im Monat | rund 176 $ im Monat | offen |
+| Workshop-Maschine, 48 Kerne und 192 GB | 1,37 € je Stunde | rund 2,90 $ je Stunde | offen |
+| Beispielmonat mit zwei Workshops | rund 220 € | rund 455 $ | offen |
+| Grafikkarte für lokale Modelle | Nur als gemieteter Server im Monat, ab etwa 184 bis 232 € plus Einrichtung, 20 GB | Stundenweise, rund 1 $ je Stunde für 24 GB | Abhängig vom Bestand |
+| Fertige Dienste (Datenbank, Sicherung, Anmeldung) | Wenige, das meiste selbst betreiben | Viele, weniger Betriebsaufwand | Abhängig von der internen IT |
+| Zugang für externe Studierende | Einfach, liegt außerhalb des Firmennetzes | Einfach, liegt außerhalb des Firmennetzes | Schwierig: Externe müssten in eine interne Umgebung |
+| Nähe zur Firmen-KI und zum Firmen-Login | Über eine freigegebene Verbindung | Über eine freigegebene Verbindung, einfacher bei bestehendem Rahmenvertrag | Am einfachsten |
+| Freigabe und Beschaffung | Neuer Anbieter, Vertrag zur Auftragsverarbeitung nötig | Schnell, falls ein Rahmenvertrag besteht | Kein Einkauf, aber Kapazität und Zeit der internen IT |
+| Abhängigkeit | Gering, einfache Server | Höher, wenn fertige Dienste genutzt werden | Hoch, von der internen IT |
+
+Annahmen des Beispielmonats: ein kleiner Server durchgehend, dazu die große Maschine für zwei Workshops zu je 48 Stunden; ohne Speicher, Datenverkehr und Grafikkarte, Preise ohne Mehrwertsteuer. Hetzner-Preise aus der Hetzner-Preisliste vom 18.12.2026. AWS-Preise aus Vergleichsportalen und nicht gegen die AWS-Preisliste geprüft. Preise für Grafikkarten-Server bei Hetzner sind unsicher.
+
+- **Weg A · Hetzner:** Weiter wie bisher, nur dauerhaft. Am günstigsten und am schnellsten startklar. Lokale Modelle bräuchten einen fest gemieteten Server.
+- **Weg B · AWS:** Sinnvoll, wenn ein Rahmenvertrag besteht oder Cybersecurity es verlangt. Etwa doppelte Kosten, dafür weniger Eigenbetrieb und Grafikkarten nach Bedarf.
+- **Weg C · Geteilt:** Planung auf Konzern-Infrastruktur, Arbeitsumgebung extern. Beste Trennung der Daten, aber zwei Betriebsorte und Abhängigkeit von der internen IT.
+
+Empfehlung: Mit Weg A starten und alles in Containern bauen, damit ein späterer Umzug zu B oder C ohne Neubau möglich bleibt.
 
 ## Fragen zur Klärung
 
